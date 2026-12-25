@@ -1,26 +1,94 @@
 
 <!DOCTYPE html>
 <html>
+
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
-    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+
+<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+<style>
+
+/* Reset page */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    background: black;
+}
+
+/* AR Scene */
+a-scene {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Camera video */
+#arjs-video {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+}
+
+/* AR Canvas */
+.a-canvas {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+</style>
+
 </head>
 
-<body style="margin: 0px; overflow: hidden;">
+<body>
 
-    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;" vr-mode-ui="enabled: false">
+<a-scene
+    embedded
+    arjs="sourceType: webcam; debugUIEnabled: false;"
+    vr-mode-ui="enabled: false">
 
-        <!-- Custom Marker + Custom 3D Object -->
-        <a-marker type="pattern" url="markers/marker01.patt" smooth="true" smoothCount="10" smoothTolerance="0.01" smoothThreshold="5">
+    <!-- Custom Marker + Custom 3D Object -->
 
-            <a-entity gltf-model="models/chair.glb" scale="0.5 0.5 0.5"></a-entity>
+    <a-marker
+        type="pattern"
+        url="markers/marker01.patt"
+        smooth="true"
+        smoothCount="10"
+        smoothTolerance="0.01"
+        smoothThreshold="5">
 
-        </a-marker>
+        <a-entity
+            gltf-model="models/chair.glb"
+            scale="0.5 0.5 0.5">
+        </a-entity>
 
-        <a-entity camera></a-entity>
+    </a-marker>
 
-    </a-scene>
+    <a-entity camera></a-entity>
+
+</a-scene>
 
 </body>
+
 </html>
